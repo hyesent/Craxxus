@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Craxxus · Dashboard</title>
+<link rel="stylesheet" href="/static/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+<!-- ============================================================
+     Icons: load chat sprite + dashboard sprite
+     ============================================================ -->
+<div id="icon-bank">
+  <svg style="display:none" aria-hidden="true">
+    <use href="/static/icons.svg#nothing"/>
+  </svg>
+</div>
+<script>
+  // inject both SVG sprites so <use href="#id"> works across the page
+  Promise.all([
+    fetch("/static/icons.svg").then(r => r.text()),
+    fetch("/static/dashboard-icons.svg").then(r => r.text()).catch(() => "")
+  ]).then(([main, dash]) => {
+    document.getElementById("icon-bank").innerHTML = main + dash;
+  });
+</script>
+
+<div id="dash-app">
+
+  <!-- ============================================================
+       sidebar
+       ============================================================ -->
+  <aside id="dash-sidebar">
+    <div class="dash-sidebar-top">
+      <a href="/" class="dash-brand" title="Back to chat">
+        <span class="dash-brand-mark">R</span>
+        <span class="dash-brand-name">Craxxus</span>
+      </a>
+    </div>
+
+    <nav class="dash-nav">
+      <a href="#/" data-route="/" class="dash-nav-item">
+        <svg class="icon"><use href="#d-overview"/></svg>
+        <span>Overview</span>
+      </a>
+
+      <a href="#/runs" data-route="/runs" class="dash-nav-item">
+        <svg class="icon"><use href="#d-runs"/></svg>
+        <span>Runs</span>
+      </a>
+
+      <a href="#/projects" data-route="/projects" class="dash-nav-item">
+        <svg class="icon"><use href="#d-projects"/></svg>
+        <span>Projects</span>
+      </a>
+
+      <a href="#/research" data-route="/research" class="dash-nav-item">
+        <svg class="icon"><use href="#d-research"/></svg>
+        <span>Research</span>
+      </a>
+
+      <a href="#/artifacts" data-route="/artifacts" class="dash-nav-item">
+        <svg class="icon"><use href="#d-artifacts"/></svg>
+        <span>Artifacts</span>
+      </a>
+
+      <a href="#/files" data-route="/files" class="dash-nav-item">
+        <svg class="icon"><use href="#d-files"/></svg>
+        <span>Files</span>
+      </a>
+
+      <a href="#/memory" data-route="/memory" class="dash-nav-item">
+        <svg class="icon"><use href="#d-memory"/></svg>
+        <span>Memory</span>
+      </a>
+
+      <a href="#/tools" data-route="/tools" class="dash-nav-item">
+        <svg class="icon"><use href="#d-tools"/></svg>
+        <span>Tools</span>
+      </a>
+
+      <a href="#/activity" data-route="/activity" class="dash-nav-item">
+        <svg class="icon"><use href="#d-activity"/></svg>
+        <span>Activity</span>
+      </a>
+
+      <a href="#/settings" data-route="/settings" class="dash-nav-item">
+        <svg class="icon"><use href="#d-settings"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="dash-sidebar-bottom">
+      <div class="status-line">
+        <span id="dash-status-dot" class="dot"></span>
+        <span id="dash-status-text">idle</span>
+      </div>
+      <a href="/" class="dash-back-to-chat" title="Back to chat">
+        <svg class="icon"><use href="#d-chat"/></svg>
+        <span>Chat</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       main content area
+       ============================================================ -->
+  <main id="dash-main">
+    <header id="dash-header">
+      <div class="dash-crumbs" id="dash-crumbs"></div>
+      <div class="dash-header-actions" id="dash-actions"></div>
+    </header>
+
+    <div id="dash-content">
+      <!-- filled by dashboard.js route renderer -->
+      <div class="dash-loading">
+        <svg class="icon spin"><use href="#d-loading"/></svg>
+        <span>loading…</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============================================================
+     generic templates used by the router
+     ============================================================ -->
+
+<template id="tpl-page-header">
+  <div class="dash-page-head">
+    <h1 class="dash-page-title"></h1>
+    <p class="dash-page-sub"></p>
+  </div>
+</template>
+
+<template id="tpl-empty">
+  <div class="dash-empty">
+    <svg class="icon empty-icon"><use href="#d-file-type-file"/></svg>
+    <div class="empty-title"></div>
+    <div class="empty-sub"></div>
+  </div>
+</template>
+
+<template id="tpl-card">
+  <div class="dash-card">
+    <div class="card-head">
+      <span class="card-label"></span>
+      <span class="card-value"></span>
+    </div>
+    <div class="card-sub"></div>
+  </div>
+</template>
+
+<template id="tpl-run-row">
+  <a class="dash-row run-row">
+    <span class="row-status">
+      <svg class="icon status-icon"><use href="#d-check-circle"/></svg>
+    </span>
+    <span class="row-label"></span>
+    <span class="row-meta">
+      <span class="meta-tools"></span>
+      <span class="meta-duration"></span>
+      <span class="meta-time"></span>
+    </span>
+    <span class="row-chevron">
+      <svg class="icon"><use href="#d-chevron-right"/></svg>
+    </span>
+  </a>
+</template>
+
+<template id="tpl-activity-row">
+  <div class="dash-row activity-row">
+    <span class="row-status">
+      <svg class="icon status-icon"><use href="#d-check-circle"/></svg>
+    </span>
+    <span class="row-label"></span>
+    <span class="row-meta">
+      <span class="meta-tools"></span>
+      <span class="meta-duration"></span>
+      <span class="meta-time"></span>
+    </span>
+  </div>
+</template>
+
+<template id="tpl-project-card">
+  <a class="project-card">
+    <div class="project-card-head">
+      <svg class="icon"><use href="#d-projects"/></svg>
+      <span class="project-name"></span>
+    </div>
+    <div class="project-desc"></div>
+    <div class="project-meta">
+      <span class="meta-chats"></span>
+      <span class="meta-files"></span>
+    </div>
+  </a>
+</template>
+
+<template id="tpl-artifact-card">
+  <div class="artifact-card">
+    <div class="artifact-thumb">
+      <svg class="icon artifact-icon"><use href="#d-file-type-file"/></svg>
+    </div>
+    <div class="artifact-name"></div>
+    <div class="artifact-meta"></div>
+  </div>
+</template>
+
+<template id="tpl-source-row">
+  <a class="dash-row source-row" target="_blank" rel="noopener">
+    <span class="row-status">
+      <svg class="icon status-icon"><use href="#d-globe"/></svg>
+    </span>
+    <span class="row-label">
+      <span class="source-title"></span>
+      <span class="source-domain"></span>
+    </span>
+    <span class="row-chevron">
+      <svg class="icon"><use href="#d-external"/></svg>
+    </span>
+  </a>
+</template>
+
+<template id="tpl-tool-row">
+  <a class="dash-row tool-row">
+    <span class="row-status">
+      <svg class="icon status-icon"><use href="#d-tools"/></svg>
+    </span>
+    <span class="row-label">
+      <span class="tool-name"></span>
+      <span class="tool-desc"></span>
+    </span>
+    <span class="row-chevron">
+      <svg class="icon"><use href="#d-chevron-right"/></svg>
+    </span>
+  </a>
+</template>
+
+<template id="tpl-setting-row">
+  <div class="setting-row">
+    <div class="setting-info">
+      <div class="setting-name"></div>
+      <div class="setting-desc"></div>
+    </div>
+    <div class="setting-control"></div>
+  </div>
+</template>
+
+<template id="tpl-run-event">
+  <div class="run-event">
+    <span class="event-time"></span>
+    <span class="event-kind"></span>
+    <span class="event-body"></span>
+  </div>
+</template>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

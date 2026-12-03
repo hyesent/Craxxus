@@ -1,0 +1,1 @@
+# intentionally empty — registry discovers tools by scanning this package

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Craxxus</title>
+<link rel="stylesheet" href="/static/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     SVG icon sprite
+     ============================================================ -->
+<svg style="display:none" aria-hidden="true">
+
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/>
+  </symbol>
+
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor">
+    <rect x="7" y="7" width="10" height="10" rx="1.5"/>
+  </symbol>
+
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <line x1="3" y1="12" x2="21" y2="12"/>
+    <line x1="3" y1="18" x2="21" y2="18"/>
+  </symbol>
+
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"/>
+    <line x1="5" y1="12" x2="19" y2="12"/>
+  </symbol>
+
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </symbol>
+
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
+
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20h9"/>
+    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+  </symbol>
+
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="3 6 5 6 21 6"/>
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+    <path d="M10 11v6"/><path d="M14 11v6"/>
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+  </symbol>
+
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="9 6 15 12 9 18"/>
+  </symbol>
+
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 9 12 15 18 9"/>
+  </symbol>
+
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="16 18 22 12 16 6"/>
+    <polyline points="8 6 2 12 8 18"/>
+  </symbol>
+
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+    <circle cx="8.5" cy="8.5" r="1.5"/>
+    <polyline points="21 15 16 10 5 21"/>
+  </symbol>
+
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+  </symbol>
+
+  <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="4" rx="1"/>
+    <path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/>
+    <line x1="10" y1="12" x2="14" y2="12"/>
+  </symbol>
+
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    <line x1="9" y1="13" x2="15" y2="13"/>
+    <line x1="9" y1="17" x2="15" y2="17"/>
+  </symbol>
+
+  <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <line x1="3" y1="9" x2="21" y2="9"/>
+    <line x1="3" y1="15" x2="21" y2="15"/>
+    <line x1="9" y1="3" x2="9" y2="21"/>
+  </symbol>
+
+  <symbol id="i-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 3a9 9 0 1 0 9 9" opacity="0.9"/>
+  </symbol>
+
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="23 4 23 10 17 10"/>
+    <polyline points="1 20 1 14 7 14"/>
+    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>
+    <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/>
+  </symbol>
+
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/>
+    <line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+
+  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3z"/>
+  </symbol>
+
+  <symbol id="i-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7"/>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+  </symbol>
+
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </symbol>
+
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="17 8 12 3 7 8"/>
+    <line x1="12" y1="3" x2="12" y2="15"/>
+  </symbol>
+
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="12" cy="5" r="1.5"/>
+    <circle cx="12" cy="12" r="1.5"/>
+    <circle cx="12" cy="19" r="1.5"/>
+  </symbol>
+
+  <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"/>
+    <polyline points="19 12 12 19 5 12"/>
+  </symbol>
+
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </symbol>
+
+  <symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="8" height="8" rx="2"/>
+    <rect x="13" y="3" width="8" height="5" rx="2"/>
+    <rect x="13" y="10" width="8" height="11" rx="2"/>
+    <rect x="3" y="13" width="8" height="8" rx="2"/>
+  </symbol>
+
+</svg>
+
+<div id="app">
+
+  <!-- ============================================================
+       sidebar
+       ============================================================ -->
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <button id="btn-new-chat" class="btn ghost">
+        <svg class="icon"><use href="#i-plus"/></svg>
+        <span>New chat</span>
+      </button>
+    </div>
+
+    <div class="sidebar-search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="search-input" type="search" placeholder="Search chats…" />
+    </div>
+
+    <ul id="chat-list" class="chat-list"></ul>
+
+    <div id="search-results" class="search-results hidden"></div>
+
+    <div class="sidebar-bottom">
+      <div class="status-line">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">idle</span>
+      </div>
+      <div class="sidebar-actions">
+        <button id="btn-backup" class="mini" title="Backup">
+          <svg class="icon"><use href="#i-download"/></svg>
+        </button>
+        <button id="btn-restore" class="mini" title="Restore">
+          <svg class="icon"><use href="#i-upload"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       main
+       ============================================================ -->
+  <main id="main">
+
+        <header id="header">
+      <button id="btn-toggle-sidebar" class="btn icon-only" title="Toggle sidebar">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <h1 id="chat-title">Craxxus</h1>
+<div id="mode-status" class="mode-status" title="Chat mode"></div>
+
+      <div class="header-pill">
+        <button id="btn-pill-chat" class="pill-btn active" title="Chat">
+          <svg class="icon"><use href="#i-chat"/></svg>
+          <span>Chat</span>
+        </button>
+        <button id="btn-pill-new" class="pill-btn" title="New chat">
+          <svg class="icon"><use href="#i-plus"/></svg>
+          <span>New</span>
+        </button>
+        <a href="/dashboard" id="btn-pill-dash" class="pill-btn" title="Dashboard">
+          <svg class="icon"><use href="#i-dashboard"/></svg>
+          <span>Dashboard</span>
+        </a>
+      </div>
+
+      <div id="weather-chip" class="weather-chip" title="Current weather">
+        <span class="weather-chip-icon">☁</span>
+        <span class="weather-chip-temp">—°</span>
+        <span class="weather-chip-location">Weather</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-export-chat" class="btn icon-only" title="Export chat">
+          <svg class="icon"><use href="#i-download"/></svg>
+        </button>
+        <button id="btn-rename-chat" class="btn icon-only" title="Rename chat">
+          <svg class="icon"><use href="#i-edit"/></svg>
+        </button>
+        <button id="btn-delete-chat" class="btn icon-only" title="Delete chat">
+          <svg class="icon"><use href="#i-trash"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="mode-chooser" class="mode-chooser" aria-label="Choose a mode">
+      <div class="mode-chooser-title">Choose how Craxxus should work in this chat</div>
+      <div class="mode-chooser-subtitle">Pick once for this chat. If you send a message without choosing, General is used.</div>
+      <div id="mode-cards" class="mode-cards"></div>
+    </section>
+
+    <div id="messages"></div>
+
+    <button id="scroll-bottom" class="scroll-bottom hidden" title="Jump to latest">
+      <svg class="icon"><use href="#i-arrow-down"/></svg>
+      <span class="label">new</span>
+    </button>
+
+    <div id="composer-wrap">
+      <div id="attachments" class="attachments hidden"></div>
+      <div id="composer">
+        <button id="btn-attach" class="btn icon-only" title="Attach files">
+          <svg class="icon"><use href="#i-paperclip"/></svg>
+        </button>
+        <textarea id="input" placeholder="Message Craxxus…" rows="1"></textarea>
+        <button id="btn-send" class="btn send" title="Send">
+          <svg class="icon"><use href="#i-send"/></svg>
+        </button>
+        <button id="btn-stop" class="btn send stop hidden" title="Stop">
+          <svg class="icon"><use href="#i-stop"/></svg>
+        </button>
+      </div>
+      <div id="composer-hint">Enter to send · Shift+Enter for newline · Ctrl+K to focus</div>
+      <div id="data-generation-hint" class="data-generation-hint hidden">Data Generation: give me the template + topic. Bulk jobs are queued and generated one item at a time, then audited.</div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============================================================
+     drop overlay
+     ============================================================ -->
+<div id="drop-overlay" class="drop-overlay hidden">
+  <div class="drop-box">
+    <svg class="icon big"><use href="#i-upload"/></svg>
+    <div>Drop files to attach</div>
+  </div>
+</div>
+
+<!-- hidden file input -->
+<input type="file" id="file-input" multiple hidden />
+
+<!-- ============================================================
+     templates
+     ============================================================ -->
+
+<template id="tpl-user">
+  <div class="msg user">
+    <div class="body"></div>
+    <div class="meta">
+      <span class="ts"></span>
+      <div class="msg-actions">
+        <button class="act copy" title="Copy"><svg class="icon"><use href="#i-copy"/></svg></button>
+        <button class="act edit" title="Edit & resend"><svg class="icon"><use href="#i-edit"/></svg></button>
+        <button class="act del" title="Delete message"><svg class="icon"><use href="#i-trash"/></svg></button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-assistant">
+  <div class="msg assistant">
+    <div class="who">Craxxus</div>
+
+    <div class="thought" hidden>
+      <button class="thought-head" type="button">
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+        <svg class="icon spinner-icon hidden"><use href="#i-spinner"/></svg>
+        <span class="thought-label">thinking…</span>
+        <span class="thought-meta"></span>
+      </button>
+      <div class="thought-progress" aria-live="polite"></div>
+      <div class="thought-progress" aria-live="polite"></div>
+      <div class="thought-body"></div>
+    </div>
+
+    <div class="body"></div>
+
+    <div class="meta">
+      <span class="ts"></span>
+      <div class="msg-actions">
+        <button class="act copy" title="Copy"><svg class="icon"><use href="#i-copy"/></svg></button>
+        <button class="act retry" title="Regenerate"><svg class="icon"><use href="#i-refresh"/></svg></button>
+        <button class="act del" title="Delete message"><svg class="icon"><use href="#i-trash"/></svg></button>
+      </div>
+    </div>
+
+    <div class="artifacts"></div>
+  </div>
+</template>
+
+<template id="tpl-chat-item">
+  <li class="chat-item">
+    <span class="chat-item-title"></span>
+    <span class="chat-item-actions">
+      <button class="mini rename" title="Rename">
+        <svg class="icon"><use href="#i-edit"/></svg>
+      </button>
+      <button class="mini delete" title="Delete">
+        <svg class="icon"><use href="#i-trash"/></svg>
+      </button>
+    </span>
+  </li>
+</template>
+
+<template id="tpl-attachment">
+  <div class="attachment">
+    <svg class="icon"><use href="#i-file"/></svg>
+    <span class="attachment-name"></span>
+    <span class="attachment-size"></span>
+    <span class="attachment-actions"></span>
+    <button class="remove" title="Remove">
+      <svg class="icon"><use href="#i-x"/></svg>
+    </button>
+  </div>
+</template>
+
+<template id="tpl-search-hit">
+  <div class="search-hit">
+    <div class="hit-head">
+      <span class="hit-chat"></span>
+      <span class="hit-role"></span>
+    </div>
+    <div class="hit-snippet"></div>
+  </div>
+</template>
+
+<div id="workspace-modal" class="modal hidden" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <section class="workspace-panel" role="dialog" aria-modal="true" aria-label="Workspace">
+    <header class="workspace-head"><strong>Workspace</strong><button id="workspace-close" class="mini">✕</button></header>
+    <div id="workspace-tabs" class="workspace-tabs"></div>
+    <div id="workspace-body" class="workspace-body"></div>
+  </section>
+</div>
+
+<script src="/static/vendor/marked.min.js"></script>
+<script src="/static/vendor/highlight.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
