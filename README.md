@@ -1,3 +1,5 @@
+# STATUS : LIVE (STILL UNDER DEVELOPMENT)
+
 # Craxxus
 
 A personal, local-first AI agent. Free forever, no DB, no cloud.
